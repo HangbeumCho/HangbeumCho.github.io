@@ -1,7 +1,7 @@
 ---
 title: "Granger 인과성이 있으면 정말 인과관계가 있을까?"
-date: 2026-11-29 20:11:00 +0900
-last_modified_at: 2026-11-29 20:11:00 +0900
+date: 2026-11-30 09:11:00 +0900
+last_modified_at: 2026-11-30 09:11:00 +0900
 categories:
   - Statistics
   - Time Series
@@ -100,13 +100,24 @@ $X_t$는 현재의 $Z_t$에 의해 결정되고, $Y_t$는 한 시점 이전의 $
 
 이를 도식으로 나타내면 다음과 같다.
 
+
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {
-  "fontFamily": "Pretendard, Arial, sans-serif",
-  "fontSize": "16px",
-  "primaryTextColor": "#243B53",
-  "lineColor": "#8D99A6"
-}}}%%
+%%{init: {
+  "theme": "base",
+  "flowchart": {
+    "nodeSpacing": 65,
+    "rankSpacing": 75,
+    "padding": 30,
+    "htmlLabels": true
+  },
+  "themeVariables": {
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": "16px",
+    "primaryTextColor": "#243B53",
+    "lineColor": "#8D99A6",
+    "edgeLabelBackground": "#FFFFFF"
+  }
+}}%%
 flowchart TD
     Z["Z(t-1)<br/>공통 원인"]
     X["X(t-1)"]
@@ -114,7 +125,7 @@ flowchart TD
 
     Z --> X
     Z --> Y
-    X -.->|"예측 관계"| Y
+    X -.->Y
 
     classDef common fill:#F1F3F5,stroke:#8D99A6,color:#243B53,stroke-width:1.6px
     classDef observed fill:#EAF1F8,stroke:#4477AA,color:#243B53,stroke-width:1.8px
@@ -122,10 +133,10 @@ flowchart TD
     class Z common
     class X,Y observed
 
-    linkStyle 0 stroke:#8D99A6,stroke-width:1.8px
-    linkStyle 1 stroke:#8D99A6,stroke-width:1.8px
+    linkStyle 0,1 stroke:#8D99A6,stroke-width:1.8px
     linkStyle 2 stroke:#4477AA,stroke-width:2.2px,stroke-dasharray:5 5
 ```
+
 
 실선은 실제 자료생성 과정의 인과적 연결이고, 점선은 관측되는 예측 관계를 의미한다.
 
@@ -146,10 +157,8 @@ $X_{t-1}$은 $Z_{t-1}$에 대한 정보를 가지고 있으므로, $Y_t$를 예�
 
 하지만 $X$가 $Y$를 직접 변화시키는 것은 아니다. 두 변수는 공통 원인인 $Z$의 영향을 받을 뿐이다. 만약 $X$에 개입하여 값을 변화시키더라도, $Z$가 변하지 않는다면 $Y$는 영향을 받지 않는다. 즉, **Granger 인과성은 존재하지만 실제 인과적 효과는 없는 경우**다.
 
-<small>
-참고: $Z_{t-1}$을 이미 알고 있다면 $X_{t-1}$은 추가적인 예측 정보를 제공하지 않는다. 즉, $X$의 Granger 인과성은 사라질 수 있다. Granger 인과성은 검정에 포함하는 변수에 따라 달라질 수 있다.
-</small>
 
+참고로, $Z_{t-1}$을 이미 알고 있다면 $X_{t-1}$은 추가적인 예측 정보를 제공하지 않는다. 즉, $X$의 Granger 인과성은 사라질 수 있다. Granger 인과성은 검정에 포함하는 변수에 따라 달라질 수 있다.
 
 ### 2. 실제 인과관계는 있지만, Granger 인과성은 없는 경우
 
@@ -170,18 +179,30 @@ $$
 이를 도식으로 나타내면 다음과 같다.
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {
-  "fontFamily": "Pretendard, Arial, sans-serif",
-  "fontSize": "16px",
-  "primaryTextColor": "#243B53",
-  "lineColor": "#8D99A6"
-}}}%%
+%%{init: {
+  "theme": "base",
+  "flowchart": {
+    "nodeSpacing": 45,
+    "rankSpacing": 85,
+    "padding": 20,
+    "htmlLabels": false
+  },
+  "themeVariables": {
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": "16px",
+    "primaryTextColor": "#243B53",
+    "textColor": "#243B53",
+    "lineColor": "#4477AA",
+    "edgeLabelBackground": "#FFFFFF"
+  },
+  "themeCSS": ".edgeLabel rect { fill: #FFFFFF !important; opacity: 1 !important; } .edgeLabel text { fill: #243B53 !important; }"
+}}%%
 flowchart LR
     XP["X(t-1)"]
     X["X(t)"]
     Y["Y(t)"]
 
-    X -->|"인과적 효과 β"| Y
+    X --> Y
 
     classDef past fill:#F1F3F5,stroke:#ADB5BD,color:#596579,stroke-width:1.5px
     classDef cause fill:#EAF1F8,stroke:#4477AA,color:#243B53,stroke-width:1.8px
