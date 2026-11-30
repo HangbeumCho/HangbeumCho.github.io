@@ -1,7 +1,7 @@
 ---
 title: "Granger 인과성이 있으면 정말 인과관계가 있을까?"
 date: 2026-11-30 09:11:00 +0900
-last_modified_at: 2026-11-30 09:11:00 +0900
+last_modified_at: 2026-11-30 19:49:00 +0900
 categories:
   - Statistics
   - Time Series
@@ -101,31 +101,31 @@ $X_t$는 현재의 $Z_t$에 의해 결정되고, $Y_t$는 한 시점 이전의 $
 이를 도식으로 나타내면 다음과 같다.
 
 
+
 ```mermaid
 %%{init: {
   "theme": "base",
   "flowchart": {
-    "nodeSpacing": 65,
-    "rankSpacing": 75,
-    "padding": 30,
+    "nodeSpacing": 45,
+    "rankSpacing": 70,
+    "padding": 15,
     "htmlLabels": true
   },
   "themeVariables": {
     "fontFamily": "Arial, sans-serif",
     "fontSize": "16px",
     "primaryTextColor": "#243B53",
-    "lineColor": "#8D99A6",
-    "edgeLabelBackground": "#FFFFFF"
+    "lineColor": "#8D99A6"
   }
 }}%%
 flowchart TD
-    Z["Z(t-1)<br/>공통 원인"]
-    X["X(t-1)"]
-    Y["Y(t)"]
+    Z["<div style='width:150px;text-align:center;white-space:nowrap'>Z(t-1)</div><div style='width:150px;text-align:center;white-space:nowrap'>공통 원인</div>"]
+    X["<div style='width:150px;text-align:center;white-space:nowrap'>X(t-1)</div>"]
+    Y["<div style='width:150px;text-align:center;white-space:nowrap'>Y(t)</div>"]
 
     Z --> X
     Z --> Y
-    X -.->Y
+    X -.-> Y
 
     classDef common fill:#F1F3F5,stroke:#8D99A6,color:#243B53,stroke-width:1.6px
     classDef observed fill:#EAF1F8,stroke:#4477AA,color:#243B53,stroke-width:1.8px
@@ -136,6 +136,7 @@ flowchart TD
     linkStyle 0,1 stroke:#8D99A6,stroke-width:1.8px
     linkStyle 2 stroke:#4477AA,stroke-width:2.2px,stroke-dasharray:5 5
 ```
+
 
 
 실선은 실제 자료생성 과정의 인과적 연결이고, 점선은 관측되는 예측 관계를 의미한다.
@@ -183,24 +184,21 @@ $$
   "theme": "base",
   "flowchart": {
     "nodeSpacing": 45,
-    "rankSpacing": 85,
-    "padding": 20,
-    "htmlLabels": false
+    "rankSpacing": 70,
+    "padding": 15,
+    "htmlLabels": true
   },
   "themeVariables": {
     "fontFamily": "Arial, sans-serif",
     "fontSize": "16px",
     "primaryTextColor": "#243B53",
-    "textColor": "#243B53",
-    "lineColor": "#4477AA",
-    "edgeLabelBackground": "#FFFFFF"
-  },
-  "themeCSS": ".edgeLabel rect { fill: #FFFFFF !important; opacity: 1 !important; } .edgeLabel text { fill: #243B53 !important; }"
+    "lineColor": "#4477AA"
+  }
 }}%%
 flowchart LR
-    XP["X(t-1)"]
-    X["X(t)"]
-    Y["Y(t)"]
+    XP["<div style='width:150px;text-align:center;white-space:nowrap'>X(t-1)</div>"]
+    X["<div style='width:150px;text-align:center;white-space:nowrap'>X(t)</div>"]
+    Y["<div style='width:150px;text-align:center;white-space:nowrap'>Y(t)</div>"]
 
     X --> Y
 
