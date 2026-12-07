@@ -16,7 +16,6 @@ mermaid: true
 published: true
 ---
 
-# ROC Curve와 AUC : 분류모형의 판별력에 대하여
 
 이진 분류 모형을 평가하는 대표적인 지표로 Accuracy, Precision, Recall, F1-score, ROC-AUC 등이 있다. 각각의 지표는 서로 다른 방식으로 모형의 성능을 평가하는데, 동일한 모형이라도 평가 지표에 따라 서로 다른 결과를 얻을 수 있다. 각 지표가 동등한 레벨로 계산되는 것인지, 무슨 뜻인지 한번 정리를 해보자.
 
@@ -96,10 +95,10 @@ $$
 $$
 \begin{aligned}
 \mathrm{Accuracy}
-  &=P(\hat{Y}=Y)\
-  &=P(\hat{Y}=1,Y=1)+P(\hat{Y}=0,Y=0)\
-  &=\pi P(\hat{Y}=1\mid Y=1)\
-  &\quad+(1-\pi)P(\hat{Y}=0\mid Y=0)
+  &=P(\hat{Y}=Y)\\
+  &=P(\hat{Y}=1,Y=1)+P(\hat{Y}=0,Y=0)\\
+  &=\pi P(\hat{Y}=1\mid Y=1)\\
+  &\quad+(1-\pi)P(\hat{Y}=0\mid Y=0)\\
 \end{aligned}
 $$
 
