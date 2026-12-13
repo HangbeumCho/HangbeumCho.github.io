@@ -212,7 +212,7 @@ $$
 회귀모형을 추정하고, Training Error와 Prediction Error의
 평균을 계산하였다.
 
-![Optimism of Training Error](/assets\img\posts\2026-12-13-training_error_and_prediction_error\optimism_mean.png)
+![Optimism of Training Error](/assets/img/posts/2026-12-13-training_error_and_prediction_error/optimism_mean.png)
 
 참모형이 함수 공간에 포함되어 있으므로 모집단에서 달성할 수 있는
 최소 Risk는 오차항의 분산인 4이다.
@@ -241,7 +241,7 @@ $$
 동일한 시뮬레이션에서 각 학습 표본별로 계산한
 Training Error와 Prediction Error의 분포를 살펴보자.
 
-![Distribution of Training and Prediction Errors](/assets\img\posts\2026-12-13-training_error_and_prediction_error\optimism_distribution.png)
+![Distribution of Training and Prediction Errors](/assets/img/posts/2026-12-13-training_error_and_prediction_error/optimism_distribution.png)
 
 Prediction Error는 모집단에서 달성할 수 있는 최소 Risk인
 4보다 작을 수 없다. 반면 Training Error는 표본에 따라
