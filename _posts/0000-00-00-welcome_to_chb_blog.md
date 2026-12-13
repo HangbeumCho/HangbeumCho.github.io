@@ -1,6 +1,6 @@
 ---
 title: "CHB Blog를 시작합니다"
-date: 2026-06-21 00:00:00 +0900
+date: 0000-00-00 00:00:00 +0900
 categories:
   - Statistics
   - Hypothesis Testing
