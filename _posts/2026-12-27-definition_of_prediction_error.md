@@ -18,7 +18,7 @@ published: true
 이전 글 [Training Error를 최소화하면 좋은 모형일까?](https://hangbeumcho.github.io/posts/training_error_and_prediction_error/)에서는 Training Error가 가지는 두 가지 성질을 확인하였다.
 
 - **낙관성(Optimism)**: Training Error는 기댓값 수준에서 Prediction Error를 과소평가한다.
-- **단조성(Monotonicity)**: 중첩된 함수 공간에서 후보 함수 공간이 확장됨에 따라 Training Error는 적어도 감소한다.
+- **단조성(Monotonicity)**: 중첩된 함수 공간에서 후보 함수 공간이 확장됨에 따라 Training Error는 같거나 감소한다.
 
 특히 Training Error와 Prediction Error 사이에는 다음과 같은 관계가 성립한다.
 
@@ -30,7 +30,7 @@ $$
 
 이러한 성질을 통해 Training Error만으로는 적절하게 모형을 평가하기 어렵다는 결론에 도달했다. 궁극적으로 우리가 최소화하고자 하는 대상은 Training Error가 아닌 Prediction Error이기 때문이다.
 
-그럼 의미에서, 여러가지 Prediction Error에 대해서 한번 정리를 해보자.
+그런 의미에서, 여러가지 Prediction Error에 대해서 한번 정리를 해보자.
 
 ## Conditional Prediction Error
 
@@ -41,19 +41,14 @@ R(\hat g_{\mathcal T})
 =E_{X, Y}[(Y-\hat g_{\mathcal T}(X))^2\mid\mathcal T]
 $$
 
-여기서 기댓값을 취하는 대상은 학습데이터 $\mathcal T$가 아닌 새로운 관측값 $(X,Y)$이다. 학습데이터가 주어지면 예측함수 $\hat g_{\mathcal T}$가 결정되므로, 위 식은 추정된 예측함수를 고정한 상태에서 새로운 관측값에 대한 평균적인 예측오차를 의미한다.
+여기서 기댓값을 취하는 대상은 학습데이터 $\mathcal T$가 아닌, 학습데이터와 IID 조건으로 추출된 새로운 관측값 $(X,Y)$이다. 학습데이터가 주어지면 예측함수 $\hat g_{\mathcal T}$가 결정되므로, 위 식은 추정된 예측함수를 고정한 상태에서 새로운 관측값에 대한 평균적인 예측오차를 의미한다.
 
-이처럼 학습데이터가 주어졌다는 조건하에서 정의되는 Prediction Error를 **Conditional Prediction Error**라고 한다. 학습데이터 $\mathcal T$를 조건삼아 기댓값을 취하기 때문에 **Conditional**이란 이름이 붙었다. 그렇기때문에, 동일한 학습 방법을 사용하더라도 학습데이터에 따라 추정되는 예측함수는 달라진다.
+이처럼 학습데이터가 주어졌다는 조건하에서 정의되는 Prediction Error를 **Conditional Prediction Error**라고 한다. 학습데이터 $\mathcal T$를 조건으로 삼아 기댓값을 취하기 때문에 **Conditional**이란 이름이 붙었다. 그렇기 때문에, 동일한 학습 방법을 사용하더라도 학습데이터에 따라 추정되는 예측함수는 달라진다.
 
 서로 다른 학습데이터 $\mathcal T_1$, $\mathcal T_2$로부터 추정된 예측함수를 각각 $\hat g_{\mathcal T_1}$, $\hat g_{\mathcal T_2}$라고 하면, 일반적으로 두 예측함수의 Prediction Error는 서로 다를 수 있다.
 
-$$
-R(\hat g_{\mathcal T_1})
-\neq R(\hat g_{\mathcal T_2})
-$$
 
 즉, Conditional Prediction Error는 주어진 학습데이터에 의존하는 확률변수이다. 그렇다면 특정 학습데이터로부터 추정된 예측함수가 아닌, 해당 학습 방법 자체의 예측성능을 평가하고자 한다면 어떻게 해야 할까?
-
 
 
 ## Expected Prediction Error
@@ -126,7 +121,7 @@ $$
 \mathcal T=\{(x_i,y_i)\}_{i=1}^{N}
 $$
 
-각 $x_i$에서 조건부 분포 $Y\mid X=x_i$로부터 학습데이터와 독립적으로 생성한 새로운 반응변수를 $Y_i^{new}$라고 하자. 이때 Prediction Error를 다음과 같이 정의할 수 있다.
+각 $x_i$에서 조건부 분포 $Y\mid X=x_i$를 따르며, 설명변수가 주어졌을 때 기존 반응변수들과 독립적인 새로운 반응변수를 $Y_i^{new}$라고 하자. 이때 Prediction Error를 다음과 같이 정의할 수 있다.
 
 $$
 R_{\mathrm{in}}(\hat g_{\mathcal T})
@@ -150,7 +145,7 @@ $$
 R_{\mathrm{in}}(\hat g_{\mathcal T})
 =
 \frac{1}{N}\sum_{i=1}^{N}
-E[(Y_i^0-\hat g_{\mathcal T}(x_i))^2\mid\mathcal T]
+E[(Y_i^{new}-\hat g_{\mathcal T}(x_i))^2\mid\mathcal T]
 $$
 
 두 값은 모두 학습에 사용한 설명변수 $x_i$에서 예측오차를 평가한다. 그러나 Training Error는 예측함수의 추정에 사용된 반응변수 $y_i$를 다시 사용하는 반면, In-sample Prediction Error는 추정에 사용되지 않은 새로운 반응변수 $Y_i^{new}$를 사용한다.
@@ -179,3 +174,12 @@ $$
 
 이러한 구분은 모형의 평가 목적뿐만 아니라 Prediction Error의 추정 방법을 선택할 때에도 중요하다. 앞서 언급한 Mallows' $C_p$의 경우처럼, Prediction Error를 추정하기 위해 제안된 여러 통계적 방법들이 반드시 동일한 Prediction Error를 추정하는 것은 아니기 때문이다.
 
+## 참고문헌
+
+- Hastie, T., Tibshirani, R., & Friedman, J. (2009). 
+  [The Elements of Statistical Learning (2nd ed.)](https://hastie.su.domains/ElemStatLearn/). 
+  Springer. Chapter 7: Model Assessment and Selection.
+
+- Rosset, S., & Tibshirani, R. J. (2020). 
+  [From Fixed-X to Random-X Regression: Bias-Variance Decompositions, Covariance Penalties, and Prediction Error Estimation](https://arxiv.org/abs/1704.08160). 
+  Journal of the American Statistical Association, 115(529), 138–151.
