@@ -106,16 +106,16 @@ $$
 \widehat R_{\mathcal T}(\hat g_{\mathcal T})
 $$
 
-이를 **Training Error**라고 한다. 반면 추정된 예측함수
+이를 **Training Error**라고 한다. 반면 학습데이터 $\mathcal T$와는 독립적으로 추출되어, 동일한 모집단 분포를 따르는 새로운 관측값 $(X_0, Y_0)$를 꺼내보자. 추정된 예측함수
 $\hat g_{\mathcal T}$를 학습 표본과 독립적으로 추출된 새로운 관측값에 적용하였을 때의
 평균적인 손실은 다음과 같다.
 
 $$
 R(\hat g_{\mathcal T})
-= E[(Y-\hat g_{\mathcal T}(X))^2\mid\mathcal T]
+= E[(Y_0-\hat g_{\mathcal T}(X_0))^2\mid\mathcal T]
 $$
 
-이를 **Prediction Error**라고 한다. 앞서 고정된 함수 $g$에 대하여 Empirical Risk의 불편성을 확인하였다. 그렇다면 표본으로부터 추정된 함수에 대해서도 다음 관계가 성립할까?
+이를 **Prediction Error**라고 한다. 여기서 학습 데이터 $\mathcal T$로 조건을 건다는 것은, 추정된 예측함수를 고정한 상태에서 새로운 관측값에 대한 평균적인 손실을 계산한다는 의미이다. 앞서 고정된 함수 $g$에 대하여 Empirical Risk의 불편성을 확인하였다. 그렇다면 표본으로부터 추정된 함수에 대해서도 다음 관계가 성립할까?
 
 $$
 E_{\mathcal T}
