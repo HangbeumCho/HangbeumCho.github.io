@@ -161,6 +161,9 @@ compress_html:
 exclude:
   - "*.gem"
   - "*.gemspec"
+  - AGENTS.md
+  - notebooks
+  - scripts
   - docs
   - tools
   - README.md
