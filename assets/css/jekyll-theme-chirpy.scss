@@ -1,7 +1,12 @@
 ---
 ---
 
-@use "main";
+@use "abstracts/variables" with (
+  $theme: "{{ site.theme_mode }}"
+);
+
+/* Chirpy loads Bootstrap separately in development. */
+@use "main{% if jekyll.environment == 'production' %}.bundle{% endif %}";
 
 /* =========================================================
    CHB Statistical Research Notes
@@ -70,7 +75,8 @@ h6,
    3. Light mode
    --------------------------------------------------------- */
 
-html[data-mode="light"] {
+:root[data-bs-theme="light"],
+:root:not([data-bs-theme]) {
   --main-bg: var(--chb-paper);
   --body-bg: var(--chb-paper);
   --text-color: var(--chb-text);
@@ -79,16 +85,15 @@ html[data-mode="light"] {
   --card-bg: #ffffff;
   --card-border-color: var(--chb-border);
 
-  --chb-current-link: var(--chb-accent);
   --chb-current-link-hover: var(--chb-accent-hover);
-  --chb-link-underline: rgba(31, 58, 95, 0.35);
+  --link-underline-color: rgba(31, 58, 95, 0.35);
 }
 
 /* ---------------------------------------------------------
    4. Dark mode
    --------------------------------------------------------- */
 
-html[data-mode="dark"] {
+@mixin chb-dark {
   --main-bg: #171a1f;
   --body-bg: #171a1f;
   --text-color: #d8dde6;
@@ -97,23 +102,28 @@ html[data-mode="dark"] {
   --card-bg: #1e232b;
   --card-border-color: #353c47;
 
-  --chb-current-link: #9dbce0;
   --chb-current-link-hover: #bdd3ec;
-  --chb-link-underline: rgba(157, 188, 224, 0.45);
+  --link-underline-color: rgba(157, 188, 224, 0.45);
+}
+
+:root[data-bs-theme="dark"] {
+  @include chb-dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) {
+    @include chb-dark;
+  }
 }
 
 /* ---------------------------------------------------------
    5. Links
    --------------------------------------------------------- */
 
-.content a {
-  color: var(--chb-current-link);
-  text-decoration-color: var(--chb-link-underline);
-  text-underline-offset: 0.18em;
-}
-
-.content a:hover {
-  color: var(--chb-current-link-hover);
+.content a:not(.img-link):hover {
+  /* Chirpy sets the hover color with !important. */
+  color: var(--chb-current-link-hover) !important;
+  border-bottom-color: currentColor;
 }
 
 /* Keep the post footer focused on copying the link. */

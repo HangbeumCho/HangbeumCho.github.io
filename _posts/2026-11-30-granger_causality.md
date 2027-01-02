@@ -15,7 +15,7 @@ mermaid: true
 published: true
 ---
 
-[이전 글](https://hangbeumcho.github.io/posts/spurious-correlation-and-regression/)에서는 경제지표와 기업 실적 간의 상관관계를 분석할 때 발생할 수 있는 허구적 상관(Spurious Correlation)과 허구적 회귀(Spurious Regression)를 이야기해보았다.
+[이전 글](https://hangbeumcho.github.io/posts/spurious_correlation_and_regression/)에서는 경제지표와 기업 실적 간의 상관관계를 분석할 때 발생할 수 있는 허구적 상관(Spurious Correlation)과 허구적 회귀(Spurious Regression)를 이야기해보았다.
 
 그렇다면 단순히 상관계수를 계산하거나, 시계열 간 회귀분석을 수행하는 대신, **Granger 인과성 검정**(Granger Causality Test)을 이용하면 어떨까?
 
