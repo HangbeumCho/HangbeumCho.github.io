@@ -1,7 +1,7 @@
 ---
 title: "[GLM] #01. Generalized Linear Model(GLM)이란?"
 date: 2026-11-02 18:21:00 +0900
-last_modified_at: 2026-11-02 19:43:00 +0900
+last_modified_at: 2027-01-02 16:31:00 +0900
 categories:
   - Statistics
   - Applied Statistics
@@ -17,7 +17,7 @@ published: true
 선형회귀(Linear Regression)는 통계학에서 가장 널리 사용되는 회귀모형이다. 일반적인(General?) 선형회귀에서는 반응변수(Response Variable)의 조건부 분포를 다음과 같이 표현한다.
 
 $$
-E(Y|X)=X\beta.  
+E(Y|X)=X\beta  \\
 Y \mid X \sim N(X\beta,\sigma^2)
 $$
 
