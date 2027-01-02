@@ -1,0 +1,36 @@
+---
+layout: default
+panel_includes:
+  - series
+---
+
+{% include lang.html %}
+
+{% assign pinned = site.posts | where: 'pin', true %}
+{% assign regular = site.posts | where_exp: 'entry', 'entry.pin != true and entry.hidden != true' %}
+{% assign offset = paginator.page | minus: 1 | times: paginator.per_page %}
+{% assign entries = pinned | concat: regular | slice: offset, paginator.per_page %}
+
+<h1 class="chb-home-title">{{ site.title | escape }}</h1>
+<div id="post-list" class="chb-index flex-grow-1 px-xl-1">
+  {% for post in entries %}
+    <article>
+      <a class="chb-entry" href="{{ post.url | relative_url }}">
+        <div class="chb-byline">
+          {% if post.pin %}<span>{{ site.data.locales[lang].post.pin_prompt }}</span>{% endif %}
+          {% if post.categories.size > 0 %}<span>{{ post.categories | last | escape }}</span>{% endif %}
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y. %m. %d' }}</time>
+        </div>
+        <h2>{{ post.title | escape }}</h2>
+        {% assign summary = post.summary | default: post.description %}
+        {% unless summary %}
+          {% assign summary = post.excerpt | strip_html | normalize_whitespace | chb_plain_excerpt %}
+        {% endunless %}
+        {% if summary != empty %}<p>{{ summary | escape_once }}</p>{% endif %}
+      </a>
+    </article>
+  {% endfor %}
+</div>
+
+{% if paginator.total_pages > 1 %}{% include post-paginator.html %}{% endif %}
+<div class="chb-mobile-series">{% include series.html %}</div>

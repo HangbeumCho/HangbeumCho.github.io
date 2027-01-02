@@ -1,5 +1,6 @@
 ---
 title: "Robustness against independence assumption : 독립성은 왜 표준오차를 결정하는가?"
+summary: "같은 수의 관측값을 모아도 관측값끼리 얼마나 닮았는지에 따라 평균의 불확실성은 달라진다. 자기상관이 표준오차와 검정 결과에 미치는 영향을 살펴본다."
 date: 2026-11-15 10:09:00 +0900
 last_modified_at: 2026-11-15 12:27:00 +0900
 categories:

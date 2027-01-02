@@ -1,0 +1,9 @@
+# slug는 _posts 파일명에서 날짜와 .md를 뺀 값입니다. 순서대로 표시합니다.
+- title: Generalized Linear Model
+  posts:
+    - slug: GLM_01_introduction
+      label: GLM의 기본 개념
+    - slug: GLM_02_transformation
+      label: 반응변수 변환과 GLM의 차이
+    - slug: GLM_03_overdispersion
+      label: 분산함수와 Overdispersion

@@ -1,5 +1,6 @@
 ---
 title: "[GLM] #01. Generalized Linear Model(GLM)이란?"
+summary: "반응변수가 0과 1만 갖거나 사건의 횟수를 나타낸다면 어떻게 회귀모형을 세울까? 반응변수의 분포와 조건부 평균을 연결하는 링크함수에서 출발한다."
 date: 2026-11-02 18:21:00 +0900
 last_modified_at: 2027-01-02 16:31:00 +0900
 categories:

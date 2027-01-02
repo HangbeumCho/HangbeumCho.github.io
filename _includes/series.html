@@ -1,0 +1,24 @@
+{% for series in site.data.series %}
+  {% assign member = series.posts | where: 'slug', page.slug | first %}
+  {% if page.layout == 'post' and member == nil %}{% continue %}{% endif %}
+  {% capture series_links %}
+    {% for item in series.posts %}
+      {% assign entry = site.posts | where: 'slug', item.slug | first %}
+      {% unless entry %}{% continue %}{% endunless %}
+      {% if entry.hidden or entry.published == false %}{% continue %}{% endif %}
+      <li>
+        <a href="{{ entry.url | relative_url }}"{% if page.url == entry.url %} aria-current="page"{% endif %}>
+          {{- item.label | default: entry.title | escape -}}
+        </a>
+      </li>
+    {% endfor %}
+  {% endcapture %}
+  {% assign series_links = series_links | strip %}
+  {% if series_links != empty %}
+    <nav class="chb-series" aria-label="{{ series.title | escape }} 연재">
+      <span class="chb-kicker">연재</span>
+      <strong>{{ series.title | escape }}</strong>
+      <ol>{{ series_links }}</ol>
+    </nav>
+  {% endif %}
+{% endfor %}
